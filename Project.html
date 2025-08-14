@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IAPS Academy, Biswanath</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f4f4f4; }
+    header { background: #003366; color: white; padding: 20px; text-align: center; }
+    header img { height: 80px; vertical-align: middle; }
+    .slider { position: relative; width: 100%; max-width: 800px; margin: 20px auto; overflow: hidden; }
+    .slides img { width: 100%; display: none; }
+    .slides img.active { display: block; }
+    table { width: 90%; margin: 20px auto; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background: #003366; color: white; }
+    form { width: 90%; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; }
+    label { display: block; margin-top: 10px; }
+    input, select, textarea { width: 100%; padding: 8px; margin-top: 5px; }
+    #output { background: #e6f7ff; padding: 20px; margin: 20px auto; width: 90%; border-radius: 8px; display: none; }
+    footer { background: #003366; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+    .chatbot { position: fixed; bottom: 20px; right: 20px; background: white; border: 1px solid #ccc; padding: 10px; width: 250px; border-radius: 10px; }
+    .chatbot input { width: 100%; padding: 5px; }
+  </style>
+</head>
+<body>
+
+
+<!--Heading & Logo-->
+<header>
+  <img src="../Practice html/logo-m6Lv8RJED7HEb2Pe.avif" alt="IAPS Logo">
+  <h1>IAPS Academy, Biswanath</h1>
+</header>
+<br>
+<br>
+
+
+<div class="sliders">
+  <div class="sliders">
+    <img src="1.jpg" width="500px" >
+    <img src="2.jpg"width="500px">
+    <img src="3.jpg"width="500px">
+  </div>
+</div>
+<br>
+<br>
+
+
+   <!--Course available-->
+<table>
+  <tr><th>Course</th><th>Fee (₹)</th></tr>
+  <tr><td>PGDCA</td><td>15,000</td></tr>
+  <tr><td>ADCA</td><td>12,000</td></tr>
+  <tr><td>DCA</td><td>10,000</td></tr>
+  <tr><td>Video &amp; Photo Editing using Canva</td><td>11,000</td></tr>
+  <tr><td>Web Development</td><td>18,000</td></tr>
+  <tr><td>App Development</td><td>19,000</td></tr>
+  <tr><td>Software Development</td><td>20,000</td></tr>
+  <tr><td>Artificial Intelligence and Data Science</td><td>20,000</td></tr>
+</table>
+<br>
+<br>
+
+
+<!--Admission Form-->
+
+<form id="admissionForm">
+  <h2>Admission Form</h2>
+
+  <!-- Personal Details -->
+  <label>First Name</label><input type="text" required>
+  <label>Last Name</label><input type="text" required>
+  <label>Father’s Name</label><input type="text" required>
+  <label>Address</label>
+    <textarea name="address" rows="3" cols="30"></textarea><br><br>
+
+  <label>District</label><input type="text" required>
+  <label>State</label><input type="text" required>
+  <label>Phone Number</label><input type="number" required>
+   <label>Email</label><input type="email" required>
+     <label>Occupation</label><input type="text">
+     <label>Training Center Name</label><input type="text">
+
+<!--Course apply-->
+  <label>Course Applied For</label>
+  <select required>
+    <option>PGDCA</option><option>ADCA</option><option>DCA</option>
+    <option>Video &amp; Photo Editing using Canva</option>
+    <option>Web Development</option><option>App Development</option>
+    <option>Software Development</option><option>Artificial Intelligence and Data Science</option>
+  </select>
+
+
+   <label>Gender</label>
+  <select><option>Male</option>
+    <option>Female</option>
+    <option>Other</option><select>
+
+ <label>Caste</label>
+  <select><option>General</option>
+    <option>OBC</option>
+    <option>SC</option>
+    <option>ST</option>
+    <option>Other</option><select>
+
+  <label>State of Birth</label><input type="text">
+
+
+  <label>Religion</label>
+  <select><option>Hindu</option><option>Muslim</option><option>Christian</option><option>Sikh</option><option>Buddhist</option><option>Jain</option><option>Other</option></select>
+
+  <!-- Academic Details -->
+  <label>Education Qualification</label>
+  <select><option>10th Pass</option><option>12th Pass</option><option>Graduate</option><option>Postgraduate</option><option>Diploma</option></select>
+
+  <label>Working Experience</label>
+  <select><option>None</option><option>1–2 Years</option><option>3–5 Years</option><option>5+ Years</option></select>
+
+  <label>Previous Skill Course Attended</label>
+  <select><option>None</option><option>Basic Computer Course</option><option>DCA</option><option>ADCA</option><option>Web Development</option><option>Other</option></select>
+
+  <!-- Other Details -->
+  <label>Aadhaar Card Number</label><input type="number">
+  <label>PAN Card Number</label><input type="text">
+  <br>
+  <br>
+
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+</form>
+
+<div id="output"></div>
+
+<footer>
+  <p>Contact: +91-9876543210 | Email: info@iapsbiswanath.in</p>
+  <p>Address: IAPS Academy, Biswanath, Assam, India</p>
+</footer>
+
+
+<!--Java Script-->
+
+<script>
+  // Image Slider
+  let index = 0;
+  const slides = document.querySelectorAll('.slides img');
+  setInterval(() => {
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+  }, 3000);
+
+  // Form Submission
+  document.getElementById('admissionForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const inputs = this.querySelectorAll('input, select, textarea');
+    let data = "<h3>Submitted Details:</h3><ul>";
+    inputs.forEach(input => {
+      if (input.value) {
+        data += `<li><strong>${input.previousElementSibling?.innerText || input.name}:</strong> ${input.value}</li>`;
+      }
+    });
+    data += "</ul>";
+    document.getElementById('output').innerHTML = data;
+    document.getElementById('output').style.display = 'block';
+  });
+
+  // Simple AI Chatbot
+  function aiChat(e) {
+    if (e.key === 'Enter') {
+      const question = e.target.value.toLowerCase();
+      let response = "I'm here to help! Please ask about courses or admission.";
+      if (question.includes("fee")) response = "Our courses range from ₹10,000 to ₹20,000.";
+      else if (question.includes("course")) response = "We offer PGDCA, ADCA, DCA, Web/App/Software Dev, AI & Data Science.";
+      else if (question.includes("admission")) response = "You can fill the admission form above to apply.";
+      document.getElementById('aiResponse').innerText = response;
+      e.target.value = "";
+    }
+  }
+</script>
+
+</body>
+</html>
